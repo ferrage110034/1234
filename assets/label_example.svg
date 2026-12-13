@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="文字修正与双语排版范式">
+  <!-- 范式：G04 文字修正 + 中英双语排版。
+       演示四件事：
+         1) 上下标用 Unicode（CO₂ / cm⁻²），不压平成 CO2 / cm-2
+         2) 长标签在词边界换行，用 tspan 逐行 x/dy
+         3) 双语上下叠放：中文主行 + 英文副行，中文:英文字号 ≤ 1.25:1
+         4) 图形太挤时用引线外移，端点小圆点
+       图形部分（矩形/线）在改字前后保持不变，只换 <text> 内容。 -->
+
+  <title>G04 标签修正与双语排版示例</title>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1B1B1B"/>
+    </marker>
+  </defs>
+
+  <!-- 画布背景 -->
+  <rect x="0" y="0" width="1200" height="800" fill="#FFFFFF"/>
+
+  <!-- ============ 图形层：这些元素在"改字"任务中必须原样保留 ============ -->
+  <g id="shapes" stroke-linejoin="round">
+    <!-- 反应器腔体 -->
+    <rect x="200" y="260" width="800" height="360" rx="8"
+          fill="#FFFFFF" stroke="#1B1B1B" stroke-width="2.5"/>
+
+    <!-- 阴极条带（蓝） -->
+    <rect x="260" y="340" width="680" height="34" rx="4"
+          fill="#0072B2" stroke="#1B1B1B" stroke-width="1.5"/>
+
+    <!-- 膜层（灰虚线） -->
+    <rect x="260" y="404" width="680" height="14" rx="4"
+          fill="#C9C9C9" stroke="#7A7A7A" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+    <!-- 电解液层 -->
+    <rect x="260" y="430" width="680" height="28" fill="#F2F2F2"/>
+
+    <!-- 阳极条带（橙） -->
+    <rect x="260" y="470" width="680" height="34" rx="4"
+          fill="#D55E00" stroke="#1B1B1B" stroke-width="1.5"/>
+  </g>
+
+  <!-- ============ 引线层：仅在标签外移时新增，且要在 label_check 登记 ============ -->
+  <g id="leaders" fill="none" stroke="#1B1B1B" stroke-width="1.5">
+    <!-- L03 外移引线：从左下留白指向阳极区 -->
+    <line x1="150" y1="560" x2="256" y2="500" marker-end="url(#arrow)"/>
+  </g>
+  <g id="leader-dots" fill="#1B1B1B">
+    <circle cx="256" cy="500" r="2"/>
+  </g>
+
+  <!-- ============ 文字层：只改这一层 ============ -->
+
+  <!-- ① 长标签换行 + 双语上下叠放（L01） -->
+  <text id="label-L01" x="600" y="322" text-anchor="middle"
+        font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1B1B1B">
+    <tspan x="600" dy="0">阴极气体扩散电极</tspan>
+    <tspan x="600" dy="24">Cathode gas diffusion electrode</tspan>
+  </text>
+
+  <!-- ② 拼写修正 + 双语（L02）：Membrain → membrane -->
+  <text id="label-L02" x="600" y="396" text-anchor="middle"
+        font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1B1B1B">
+    <tspan x="600" dy="0">阴离子交换膜</tspan>
+    <tspan x="600" dy="20" font-size="14">Anion exchange membrane</tspan>
+  </text>
+
+  <!-- ③ 科学符号：CO₂（下标）+ 0.5 M（空格）+ 双语（L03，已外移） -->
+  <text id="label-L03" x="150" y="548" text-anchor="start"
+        font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#1B1B1B">
+    <tspan x="150" dy="0">CO₂ 还原</tspan>
+    <tspan x="150" dy="22" font-size="15">CO₂ reduction at 0.5 M</tspan>
+  </text>
+
+  <!-- ④ 单位负幂：cm⁻²（L04，纵轴标题，竖排放在左侧） -->
+  <text id="label-L04" x="106" y="440" text-anchor="middle"
+        transform="rotate(-90 106 440)"
+        font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#1B1B1B">
+    <tspan x="106" dy="0">电流密度</tspan>
+    <tspan x="106" dy="21" font-size="15">Current density (mA cm⁻²)</tspan>
+  </text>
+
+  <!-- ⑤ 未在目标清单里的标签：保持原样（L05） -->
+  <text id="label-L05" x="600" y="540" text-anchor="middle"
+        font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#7A7A7A">
+    Electrolyte
+  </text>
+
+  <!-- 说明（不属于被修正的图稿，仅用于本范式文件自解释） -->
+  <g id="notes" font-family="Arial, Helvetica, sans-serif" fill="#7A7A7A">
+    <text x="64" y="700" font-size="14">① 上下标用 Unicode：CO₂ / cm⁻² — 不改写成 CO2 / cm-2</text>
+    <text x="64" y="724" font-size="14">② 长标签只在词边界换行；双语上下叠放，中文:英文字号 ≤ 1.25:1</text>
+    <text x="64" y="748" font-size="14">③ 图形层（rect/line/path）与改字前逐条一致；仅新增引线并在 label_check 登记</text>
+    <text x="64" y="772" font-size="14">④ 不在目标清单里的标签（Electrolyte）保持原样</text>
+  </g>
+</svg>

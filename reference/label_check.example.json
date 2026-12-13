@@ -1,0 +1,79 @@
+{
+  "case_id": "G04R01",
+  "generated_at": "2026-12-13T09:00:00+08:00",
+  "language_mode": "bilingual",
+  "figures": [
+    {
+      "figure_id": "fig1",
+      "source": "figures/fig1_input.svg",
+      "output": "figures/fig1.svg",
+      "graphics_unchanged": true,
+      "added_elements": [
+        { "type": "line", "id": "leader-L03", "reason": "L03 双行标签需要外移到左侧留白区，用引线指向膜层" }
+      ],
+      "labels": [
+        {
+          "label_id": "L01",
+          "old": "Cathode GDE",
+          "new": "阴极气体扩散电极 / Cathode gas diffusion electrode",
+          "rendered": "阴极气体扩散电极\nCathode gas diffusion electrode",
+          "lang": "both",
+          "anchor": "阴极电极条带 (600, 340)",
+          "status": "fixed",
+          "note": "长标签，按 §4② 在词边界换行成 2 行；中英上下叠放"
+        },
+        {
+          "label_id": "L02",
+          "old": "Anion Exchange Membrain",
+          "new": "阴离子交换膜 / Anion exchange membrane",
+          "rendered": "阴离子交换膜\nAnion exchange membrane",
+          "lang": "both",
+          "anchor": "膜层条带 (600, 412)",
+          "status": "fixed",
+          "note": "拼写 Membrain→membrane（机械替换，见 label_rules §A1）"
+        },
+        {
+          "label_id": "L03",
+          "old": "CO2 reduction @ 0.5M",
+          "new": "CO₂ 还原 / CO₂ reduction at 0.5 M",
+          "rendered": "CO₂ 还原\nCO₂ reduction at 0.5 M",
+          "lang": "both",
+          "anchor": "阳极区 (280, 470)",
+          "status": "fixed",
+          "note": "CO2→CO₂ 上下标；0.5M→0.5 M 补空格；@→at 为 glossary 给定写法；标签加宽后引线外移"
+        },
+        {
+          "label_id": "L04",
+          "old": "Current Density (mA/cm2)",
+          "new": "电流密度 / Current density (mA cm⁻²)",
+          "rendered": "电流密度\nCurrent density (mA cm⁻²)",
+          "lang": "both",
+          "anchor": "纵轴标题 (120, 400)",
+          "status": "fixed",
+          "note": "cm2→cm⁻²；按 §A3 复合单位用空格分隔"
+        },
+        {
+          "label_id": "L05",
+          "old": "Electrode",
+          "new": "Electrode",
+          "rendered": "Electrode",
+          "lang": "en",
+          "anchor": "图例 (930, 200)",
+          "status": "unchanged_ok",
+          "note": "case 未要求改此项，原文已正确，保持不动"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "n_targets": 4,
+    "n_fixed": 4,
+    "n_unchanged_ok": 1,
+    "n_glossary_missing": 0,
+    "n_failed": 0
+  },
+  "limitations": [
+    "「@」→「at」沿用 case glossary 的给定写法；若 glossary 未给出，本条应降级为 glossary_missing 并保留原文。",
+    "本示例为自造案例（G04R01-demo），用于展示 label_check.json 的结构，不代表平台官方测试案例结果。"
+  ]
+}
